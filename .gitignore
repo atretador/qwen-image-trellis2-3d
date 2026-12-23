@@ -1,0 +1,25 @@
+# Model weights (bring your own - see README)
+*.safetensors
+*.gguf
+*.ckpt
+*.pt
+*.pth
+
+# Generated assets
+out/
+*.glb
+*.blend
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local ComfyUI data if placed inside the repo
+comfyui/
+ComfyUI/
+
+# Misc
+*.log
+.DS_Store

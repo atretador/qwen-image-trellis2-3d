@@ -1,0 +1,74 @@
+{
+ "input": "dwarf_rgba_raw.glb",
+ "raw_tris": 191720,
+ "raw_dims": [
+  0.9975,
+  0.2618,
+  0.9205
+ ],
+ "scale_applied": 1.52088,
+ "tris": 191720,
+ "verts": 141987,
+ "dims_m": [
+  1.517,
+  0.3982,
+  1.4
+ ],
+ "loose_parts": 34,
+ "largest_parts_faces": [
+  190858,
+  286,
+  60,
+  54,
+  50
+ ],
+ "non_manifold_edges": 1885,
+ "boundary_edges": 101,
+ "uv_layers": [
+  "UVMap"
+ ],
+ "materials": [
+  "Material_0"
+ ],
+ "textures": [
+  {
+   "material": "Material_0",
+   "image": "Image_0",
+   "size": [
+    2048,
+    2048
+   ],
+   "feeds": "Base Color"
+  },
+  {
+   "material": "Material_0",
+   "image": "Image_1",
+   "size": [
+    2048,
+    2048
+   ],
+   "feeds": "Color"
+  },
+  {
+   "material": "Material_0",
+   "image": "Image_2",
+   "size": [
+    2048,
+    2048
+   ],
+   "feeds": "Color"
+  },
+  {
+   "material": "Material_0",
+   "image": "Image_1",
+   "size": [
+    2048,
+    2048
+   ],
+   "feeds": "Color"
+  }
+ ],
+ "preview_layout": "row 1 textured, row 2 clay; columns: front(-Y), right(+X), back(+Y), three-quarter",
+ "output_glb": "dwarf_rgba.glb",
+ "preview": "preview.png"
+}

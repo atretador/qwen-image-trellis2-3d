@@ -1,0 +1,130 @@
+{
+ "1": {
+  "class_type": "UnetLoaderGGUF",
+  "inputs": {
+   "unet_name": "qwen-image-2.1-UC-Q8_0.gguf"
+  },
+  "_meta": {
+   "title": "UnetLoaderGGUF"
+  }
+ },
+ "2": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+   "type": "qwen_image",
+   "device": "default"
+  },
+  "_meta": {
+   "title": "CLIPLoader"
+  }
+ },
+ "3": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+  },
+  "_meta": {
+   "title": "VAELoader"
+  }
+ },
+ "4": {
+  "class_type": "QwenImage21Cache",
+  "inputs": {
+   "device": "auto",
+   "dtype": "default",
+   "model": [
+    "1",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "QwenImage21Cache"
+  }
+ },
+ "5": {
+  "class_type": "TextEncodeQwenImage21",
+  "inputs": {
+   "prompt": "This is an RGBA format image with transparency. Full-body 3D character reference of a battle-worn dwarf blacksmith with a braided red beard, leather apron over a wool tunic, heavy boots. Strict T-pose: arms stretched straight out to the sides at shoulder height, parallel to the ground, palms facing down, all five fingers on each hand spread wide apart and clearly separated. Standing upright, facing the camera directly, legs straight and slightly apart with feet at shoulder width, toes pointing forward, nothing crossing in front of the body. The entire figure is visible from the top of the head to the soles of the feet, centered, with empty margin on every side. Orthographic front view at chest height, no perspective distortion. Even, flat, shadowless studio lighting, no rim light, no shadows on the ground. Transparent background: the image has an alpha channel and everything around the subject is fully transparent, no floor, no props, no text, no watermark. Clean game-ready character concept, neutral expression, mouth closed.",
+   "negative_prompt": "",
+   "resolution": 1024,
+   "clip": [
+    "2",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "TextEncodeQwenImage21"
+  }
+ },
+ "6": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 1024,
+   "height": 1024,
+   "batch_size": 1
+  },
+  "_meta": {
+   "title": "EmptyLatentImage"
+  }
+ },
+ "7": {
+  "class_type": "KSampler",
+  "inputs": {
+   "seed": 12345,
+   "steps": 25,
+   "cfg": 1.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "denoise": 1.0,
+   "model": [
+    "4",
+    0
+   ],
+   "positive": [
+    "5",
+    0
+   ],
+   "negative": [
+    "5",
+    1
+   ],
+   "latent_image": [
+    "6",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "KSampler"
+  }
+ },
+ "8": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "7",
+    0
+   ],
+   "vae": [
+    "3",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "VAEDecode"
+  }
+ },
+ "9": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "filename_prefix": "trellis2_ref/tpose",
+   "images": [
+    "8",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "SaveImage"
+  }
+ }
+}
